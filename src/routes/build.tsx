@@ -63,7 +63,7 @@ function SelectedMark({ on }: { on: boolean }) {
         "flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200",
         on
           ? "scale-100 border-berry bg-berry text-berry-foreground"
-          : "scale-90 border-input bg-card text-transparent",
+          : "scale-75 border-input bg-card text-transparent opacity-0",
       )}
     >
       <Check className="size-3.5" strokeWidth={3} />
@@ -119,7 +119,7 @@ function BuildPage() {
   return (
     <main className="mx-auto max-w-6xl pb-32 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:px-6 lg:pb-16 lg:pt-10">
       {/* Live preview: stays in view while choosing */}
-      <div className="sticky top-14 z-30 border-b border-border/60 bg-background/90 px-5 pb-3 pt-3 backdrop-blur-md lg:top-24 lg:self-start lg:rounded-[2rem] lg:border lg:bg-card lg:p-8 lg:shadow-soft">
+      <div className="sticky top-14 z-30 border-b border-border/60 bg-background px-5 pb-3 pt-3 lg:top-24 lg:self-start lg:rounded-[2rem] lg:border lg:bg-card lg:p-8 lg:shadow-soft">
         <div className="flex items-center gap-2" aria-label={t("build.step", { n: step })}>
           {stepNames.map((name, i) => (
             <button
@@ -262,7 +262,7 @@ function BuildPage() {
                       aria-pressed={on}
                       onClick={() => toggleTopping(id)}
                       className={cn(
-                        "grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-2xl border-2 bg-card p-3 text-start transition-all duration-200 active:scale-95",
+                        "relative grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5 rounded-2xl border-2 bg-card p-3 text-start transition-all duration-200 active:scale-95",
                         on ? "border-berry bg-accent/50" : "border-border",
                       )}
                     >
@@ -276,14 +276,16 @@ function BuildPage() {
                         style={{ fontSize: "0.8rem" }}
                       />
                       <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold text-foreground">
+                        <span className="block text-sm font-semibold leading-tight text-foreground">
                           {t(`topping.${id}`)}
                         </span>
                         <span className="block text-xs font-medium text-berry">
                           + {money(TOPPING_PRICES[id])}
                         </span>
                       </span>
-                      <SelectedMark on={on} />
+                      <span className="absolute -end-1.5 -top-1.5">
+                        <SelectedMark on={on} />
+                      </span>
                     </button>
                   );
                 })}

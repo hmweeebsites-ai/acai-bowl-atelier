@@ -146,7 +146,7 @@ function RootComponent() {
             <SiteHeader />
             <Outlet />
           </div>
-          <Toaster position="top-center" />
+          <Toaster position="top-center" duration={2200} />
         </CartProvider>
       </LanguageProvider>
     </QueryClientProvider>
